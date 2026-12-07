@@ -191,6 +191,8 @@ export const ProfilePage: React.FC = () => {
               <InfoRow icon={<Hash className="w-3.5 h-3.5" />} label="User ID" value={user.id} mono />
               <InfoRow icon={<AtSign className="w-3.5 h-3.5" />} label="Username" value={user.username} mono />
               <InfoRow icon={<ShieldCheck className="w-3.5 h-3.5" />} label="User Role" value={user.user_role} />
+              <InfoRow icon={<ShieldCheck className="w-3.5 h-3.5" />} label="System Role" value={user.system_role} />
+              <InfoRow icon={<BadgeCheck className="w-3.5 h-3.5" />} label="Exam Committee" value={user.committee_role || "Not a member"} />
               <InfoRow icon={<BadgeCheck className="w-3.5 h-3.5" />} label="Account Type" value={user.acctype} />
               <InfoRow icon={<Hash className="w-3.5 h-3.5" />} label="Department ID" value={user.tbl_department_id} mono />
               <InfoRow icon={<Hash className="w-3.5 h-3.5" />} label="Priority" value={user.priority} mono />

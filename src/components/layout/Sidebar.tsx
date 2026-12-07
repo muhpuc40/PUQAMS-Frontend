@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import { X } from "lucide-react";
-import { navRoutes } from "@/router/routes";
+import { useNavRoutes } from "@/router/access";
 import puLogo from "@/assets/puc.png";
 export interface SidebarProps {
   isOpenMobile: boolean;
@@ -13,13 +13,17 @@ export interface SidebarProps {
 const DEFAULT_BADGE =
   "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
 
-/** The menu is generated from `src/router/routes.ts` – nothing to edit here. */
+/**
+ * The menu is generated from `src/router/routes.ts` – nothing to edit here.
+ * It lists only the pages the signed-in user's role may open.
+ */
 export const Sidebar: React.FC<SidebarProps> = ({
   isOpenMobile,
   onCloseMobile,
   isCollapsedDesktop,
   onToggleCollapse,
 }) => {
+  const navRoutes = useNavRoutes();
   const firstPath = navRoutes[0]?.path ?? "/";
 
   return (

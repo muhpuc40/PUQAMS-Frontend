@@ -62,6 +62,8 @@ export interface Assessment {
     totalMark: number;
     question_marks: number;
     is_locked: number;
+    /** Mid Term / Final submitted to the committee: no more questions. */
+    is_submitted: number;
     questions: AssessmentQuestion[];
 }
 

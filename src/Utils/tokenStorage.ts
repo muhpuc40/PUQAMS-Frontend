@@ -19,6 +19,12 @@ export interface StoredUser {
   priority?: number;
   shortname?: string;
   user_role?: string;
+  /** Teacher | Moderator | Administrator */
+  system_role?: string;
+  /** Highest exam-committee role in a running session: "Chairman" | "Member" | "" */
+  committee_role?: string;
+  /** 0/1 */
+  is_committee_member?: number;
 }
 
 export const getTokens = () => {

@@ -1,4 +1,4 @@
-import { Component, CalendarDays, CalendarClock, UsersRound, UserCircle, Layers, NotebookPen, ClipboardList, ListChecks, ServerCog, ClipboardCheck, Target, Crown, Link2, GitCompare, ListOrdered, LogIn, BookOpen, LayoutDashboard, type LucideIcon } from 'lucide-react';
+import { Component, CalendarDays, CalendarClock, UsersRound, FileStack, Scale, UserCircle, Layers, NotebookPen, ClipboardList, FilePenLine, ListChecks, ServerCog, ClipboardCheck, Target, Crown, Link2, GitCompare, ListOrdered, LogIn, BookOpen, LayoutDashboard, type LucideIcon } from 'lucide-react';
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 import type { Accent } from './accents';
 
@@ -12,8 +12,21 @@ import type { Accent } from './accents';
  *  The router, the sidebar menu, the Ctrl/⌘+K search, the breadcrumbs,
  *  the document title and the dashboard quick-links are all generated
  *  from this list automatically.
+ *
+ *  3. Set `access` to say who may open the page (see RouteAccess).
+ *     A page without `access` is for administrators only.
  * ─────────────────────────────────────────────────────────────
  */
+
+/**
+ * Who may open a page (administrators can open every page):
+ *  - 'all'       every signed-in user
+ *  - 'teacher'   teacher work: own sections, CLO entry, questions
+ *  - 'committee' members/chairmen of an exam committee in a running session
+ *  - 'admin'     administrators only (the default)
+ */
+export type RouteAccess = 'all' | 'teacher' | 'committee' | 'admin';
+
 export interface AppRoute {
   /** URL path, e.g. '/' or '/reports' */
   path: string;
@@ -36,11 +49,14 @@ export interface AppRoute {
   breadcrumbs?: string[];
   /** Set true to keep the page routable but hide it from sidebar / search */
   hidden?: boolean;
+  /** Who may open the page. Default: 'admin' */
+  access?: RouteAccess;
 }
 
 export const routes: AppRoute[] = [
   {
     path: '/login',
+    access: 'all',
     label: 'Login',
     title: 'Sign In',
     description: 'Authenticate to access the system',
@@ -50,6 +66,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/',
+    access: 'all',
     label: 'Dashboard',
     title: 'Dashboard Overview',
     description: 'Main metrics, overview & recent activity',
@@ -60,6 +77,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/profile',
+    access: 'all',
     label: 'Profile Overview',
     title: 'Profile Overview',
     description: 'Your account details',
@@ -70,6 +88,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/my-courses',
+    access: 'teacher',
     label: 'My Running Courses',
     title: 'My Running Courses',
     description: 'Your assigned sections — enter CLOs, exams and questions',
@@ -80,6 +99,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/clo-enter',
+    access: 'teacher',
     label: 'CLO Entry',
     title: 'CLO Entry',
     description: 'Declare exams and question CLO marks for a section',
@@ -89,7 +109,19 @@ export const routes: AppRoute[] = [
     component: lazy(() => import('@/pages/CloEnterPage')),
   },
   {
+    path: '/make-question',
+    access: 'teacher',
+    label: 'Make Question',
+    title: 'Make Question',
+    description: 'Write Mid Term / Final questions and submit them to the committee',
+    icon: FilePenLine,
+    hidden: true,
+    breadcrumbs: ['App', 'My Running Courses', 'Make Question'],
+    component: lazy(() => import('@/pages/MakeQuestionPage')),
+  },
+  {
     path: '/exam-setup',
+    access: 'admin',
     label: 'Exam Setup',
     title: 'Exam Setup',
     description: 'Exam name, Mid Term / Final schedule and exam committees (Administrator)',
@@ -100,6 +132,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/my-committees',
+    access: 'committee',
     label: 'My Committees',
     title: 'My Committees',
     description: 'Exam committees you sit on',
@@ -109,7 +142,30 @@ export const routes: AppRoute[] = [
     component: lazy(() => import('@/pages/MyCommitteesPage')),
   },
   {
+    path: '/moderation',
+    access: 'committee',
+    label: 'Moderation',
+    title: 'Moderation',
+    description: "A committee's courses and their final paper status",
+    icon: Scale,
+    hidden: true,
+    breadcrumbs: ['App', 'My Committees', 'Moderation'],
+    component: lazy(() => import('@/pages/ModerationPage')),
+  },
+  {
+    path: '/moderation-paper',
+    access: 'committee',
+    label: 'Final Paper',
+    title: 'Final Paper',
+    description: 'Build and finalize a course paper from submitted questions',
+    icon: FileStack,
+    hidden: true,
+    breadcrumbs: ['App', 'My Committees', 'Moderation', 'Final Paper'],
+    component: lazy(() => import('@/pages/ModerationPaperPage')),
+  },
+  {
     path: '/plos',
+    access: 'admin',
     label: 'PLO',
     title: 'PLO',
     description: 'View PLOs defined for each program version',
@@ -120,6 +176,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/course-versions',
+    access: 'admin',
     label: 'Course Versions',
     title: 'Course Versions',
     description: 'Browse course versions by program',
@@ -130,6 +187,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/course-list',
+    access: 'admin',
     label: 'Course List',
     title: 'Course List',
     description: 'Browse courses by program and version',
@@ -140,6 +198,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/clos',
+    access: 'admin',
     label: 'CLO',
     title: 'CLO',
     description: 'View CLOs and PLO mappings per course',
@@ -150,6 +209,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/equivalent-courses',
+    access: 'admin',
     label: 'Equivalent Courses',
     title: 'Equivalent Courses',
     description: 'Compare courses with their historical equivalents',
@@ -160,6 +220,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/prerequisite-courses',
+    access: 'admin',
     label: 'Prerequisite Courses',
     title: 'Prerequisite Courses',
     description: 'View prerequisite chains for each course',
@@ -170,6 +231,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/dominant-courses',
+    access: 'admin',
     label: 'Dominant Courses',
     title: 'Dominant Courses',
     description: 'View dominant course relationships',
@@ -180,6 +242,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/sessions',
+    access: 'admin',
     label: 'Sessions',
     title: 'Sessions',
     description: 'Browse academic sessions by program and status',
@@ -190,6 +253,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/session-courses',
+    access: 'admin',
     label: 'Session Courses',
     title: 'Session Courses',
     description: 'Sections, teachers and MD rules per program-wise session',
@@ -200,6 +264,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/md-rules',
+    access: 'admin',
     label: 'MD Rules',
     title: 'Mark Distribution Rules',
     description: 'View assessment breakdown for marking rules',
@@ -210,6 +275,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/server-health',
+    access: 'admin',
     label: 'Server Health',
     title: 'Server Health',
     description: 'Live status of the API, database, and host machine',
@@ -220,6 +286,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: '/components',
+    access: 'admin',
     label: 'All Components',
     title: 'All Components Showcase',
     description: 'Interactive gallery of 18 UI elements',

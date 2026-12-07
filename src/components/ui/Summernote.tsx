@@ -3,6 +3,21 @@ import $ from '@/lib/jquery'; // sets window.$ / window.jQuery before the plugin
 import 'summernote/dist/summernote-lite.min.css';
 import 'summernote/dist/summernote-lite.min.js';
 
+// Summernote toolbar groups, e.g. [['font', ['bold', 'italic']], ['para', ['ul', 'ol']]].
+export type SummernoteToolbar = Array<[string, string[]]>;
+
+const DEFAULT_TOOLBAR: SummernoteToolbar = [
+  ['style', ['style']],
+  ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+  ['fontname', ['fontname']],
+  ['fontsize', ['fontsize']],
+  ['color', ['color']],
+  ['para', ['ul', 'ol', 'paragraph']],
+  ['table', ['table']],
+  ['insert', ['link', 'picture', 'video', 'hr']],
+  ['view', ['fullscreen', 'codeview', 'help']],
+];
+
 export interface SummernoteProps {
   label?: string;
   helperText?: string;
@@ -15,6 +30,10 @@ export interface SummernoteProps {
   disabled?: boolean;
   fullWidth?: boolean;
   className?: string;
+  /** Toolbar groups. Defaults to the full toolbar. */
+  toolbar?: SummernoteToolbar;
+  /** Block styles offered by the "style" button, e.g. ['p', 'h3', 'pre']. */
+  styleTags?: string[];
 }
 
 export const Summernote: React.FC<SummernoteProps> = ({
@@ -29,10 +48,16 @@ export const Summernote: React.FC<SummernoteProps> = ({
   disabled = false,
   fullWidth = true,
   className = '',
+  toolbar = DEFAULT_TOOLBAR,
+  styleTags,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const isInternalChangeRef = useRef(false);
+
+  // The editor is set up once, so read the latest onChange through a ref.
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
   useEffect(() => {
     if (!editorRef.current) return;
@@ -47,21 +72,12 @@ export const Summernote: React.FC<SummernoteProps> = ({
       placeholder: placeholder,
       height: parsedHeight,
       dialogsInBody: true,
-      toolbar: [
-        ['style', ['style']],
-        ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
-        ['fontname', ['fontname']],
-        ['fontsize', ['fontsize']],
-        ['color', ['color']],
-        ['para', ['ul', 'ol', 'paragraph']],
-        ['table', ['table']],
-        ['insert', ['link', 'picture', 'video', 'hr']],
-        ['view', ['fullscreen', 'codeview', 'help']],
-      ],
+      toolbar,
+      ...(styleTags ? { styleTags } : {}),
       callbacks: {
         onChange: (contents: string) => {
           if (!isInternalChangeRef.current) {
-            onChange?.(contents);
+            onChangeRef.current?.(contents);
           }
         },
       },

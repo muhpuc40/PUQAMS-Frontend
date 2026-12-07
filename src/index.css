@@ -130,3 +130,102 @@ body.modal-open {
 }
 
 
+/* Question content (Make Question editor + read-only view).
+   Tailwind's reset removes list bullets, table borders and heading
+   sizes, so restore them for written questions. */
+.question-content ul,
+.question-editor .note-editable ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.question-content ol,
+.question-editor .note-editable ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.question-content p,
+.question-editor .note-editable p {
+  margin: 0.25rem 0;
+}
+
+.question-content h3,
+.question-editor .note-editable h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.question-content h4,
+.question-editor .note-editable h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.question-content blockquote,
+.question-editor .note-editable blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 0.75rem;
+  color: #475569;
+}
+
+.question-content pre,
+.question-editor .note-editable pre {
+  background-color: #f1f5f9;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.question-content table,
+.question-editor .note-editable table {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+}
+
+.question-content th,
+.question-content td,
+.question-editor .note-editable th,
+.question-editor .note-editable td {
+  border: 1px solid #cbd5e1;
+  padding: 0.25rem 0.5rem;
+  vertical-align: top;
+}
+
+.question-content th,
+.question-editor .note-editable th {
+  background-color: #f8fafc;
+  font-weight: 600;
+}
+
+.question-content hr,
+.question-editor .note-editable hr {
+  margin: 0.75rem 0;
+  border-color: #e2e8f0;
+}
+
+.dark .question-content blockquote,
+.dark .question-editor .note-editable blockquote {
+  border-left-color: #475569;
+  color: #94a3b8;
+}
+
+.dark .question-content pre,
+.dark .question-editor .note-editable pre {
+  background-color: #1e293b;
+}
+
+.dark .question-content th,
+.dark .question-content td,
+.dark .question-editor .note-editable th,
+.dark .question-editor .note-editable td {
+  border-color: #475569;
+}
+
+.dark .question-content th,
+.dark .question-editor .note-editable th {
+  background-color: #1e293b;
+}

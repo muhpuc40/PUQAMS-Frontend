@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { Modal } from '@/components/ui';
 import { ACCENTS } from '@/router/accents';
-import { navRoutes } from '@/router/routes';
+import { useNavRoutes } from '@/router/access';
 
 export interface CommandSearchProps {
   isOpen: boolean;
@@ -14,6 +14,7 @@ export interface CommandSearchProps {
 /** Ctrl/⌘ + K palette. Its list is generated from `src/router/routes.ts`. */
 export const CommandSearch: React.FC<CommandSearchProps> = ({ isOpen, onOpen, onClose }) => {
   const navigate = useNavigate();
+  const navRoutes = useNavRoutes();
   const [filter, setFilter] = useState('');
 
   const close = () => {

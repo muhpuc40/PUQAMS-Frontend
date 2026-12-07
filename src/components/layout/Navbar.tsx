@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, Search, User, Settings, LogOut, HelpCircle } from "lucide-react";
+import { Menu, Search, User, LogOut } from "lucide-react";
 import { ToggleTheme } from "@/components/ui";
 import { useAuth } from "@/contexts/AuthContext";
+import { roleLabels } from "@/router/access";
 import defaultAvatar from "@/assets/images/default-avatar.svg";
 
 export interface NavbarProps {
@@ -147,6 +148,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                       {user.department ? ` · ${user.department}` : ""}
                     </p>
                   )}
+                  <div className="flex flex-wrap gap-1 mt-1">
+                    {roleLabels(user).map((role) => (
+                      <span
+                        key={role}
+                        className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                        {role}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -156,18 +166,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="w-full flex items-center gap-2 px-3.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left cursor-pointer">
                   <User className="w-3.5 h-3.5 text-slate-400" />
                   <span>Profile Overview</span>
-                </button>
-                <button
-                  onClick={() => setShowProfileMenu(false)}
-                  className="w-full flex items-center gap-2 px-3.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left cursor-pointer">
-                  <Settings className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Project Settings</span>
-                </button>
-                <button
-                  onClick={() => setShowProfileMenu(false)}
-                  className="w-full flex items-center gap-2 px-3.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left cursor-pointer">
-                  <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Documentation</span>
                 </button>
               </div>
 

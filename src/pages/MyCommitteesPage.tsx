@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { BookOpen, Crown, RefreshCw, Users } from "lucide-react";
+import { BookOpen, Crown, RefreshCw, Scale, Users } from "lucide-react";
 import { CustomButton, DataTable, type Column } from "@/components/ui";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { getMyCommittees, type MyExamCommittee } from "@/services/examService";
@@ -10,6 +11,7 @@ import { getMyCommittees, type MyExamCommittee } from "@/services/examService";
 export const MyCommitteesPage: React.FC = () => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [rows, setRows] = useState<MyExamCommittee[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -113,8 +115,23 @@ export const MyCommitteesPage: React.FC = () => {
         width: "90px",
         render: (r) => <span className="font-mono text-xs">{r.member_count}</span>,
       },
+      {
+        key: "actions",
+        header: "",
+        align: "right",
+        width: "130px",
+        render: (r) => (
+          <CustomButton
+            size="xs"
+            variant={r.role === "Chairman" ? "primary" : "outline"}
+            leftIcon={<Scale className="w-3.5 h-3.5" />}
+            onClick={() => navigate(`/moderation?committee_id=${r.id}`)}>
+            Moderation
+          </CustomButton>
+        ),
+      },
     ],
-    [],
+    [navigate],
   );
 
   const chairCount = rows.filter((r) => r.role === "Chairman").length;

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   BookOpen,
   ClipboardList,
+  FilePenLine,
   FileQuestion,
   Layers,
   RefreshCw,
@@ -177,14 +178,23 @@ export const MyRunningCoursesPage: React.FC = () => {
         key: "actions",
         header: "",
         align: "right",
-        width: "130px",
+        width: "250px",
         render: (row) => (
-          <CustomButton
-            size="xs"
-            leftIcon={<ClipboardList className="w-3.5 h-3.5" />}
-            onClick={() => navigate(`/clo-enter?sessioncourse_id=${row.id}`)}>
-            CLO Enter
-          </CustomButton>
+          <div className="inline-flex items-center gap-1.5">
+            <CustomButton
+              size="xs"
+              leftIcon={<ClipboardList className="w-3.5 h-3.5" />}
+              onClick={() => navigate(`/clo-enter?sessioncourse_id=${row.id}`)}>
+              CLO Enter
+            </CustomButton>
+            <CustomButton
+              variant="outline"
+              size="xs"
+              leftIcon={<FilePenLine className="w-3.5 h-3.5" />}
+              onClick={() => navigate(`/make-question?sessioncourse_id=${row.id}`)}>
+              Make Question
+            </CustomButton>
+          </div>
         ),
       },
     ],

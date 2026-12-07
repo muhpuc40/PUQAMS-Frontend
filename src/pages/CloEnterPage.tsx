@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ClipboardList,
+  FilePenLine,
   Lock,
   Pencil,
   Plus,
@@ -747,36 +748,55 @@ export const CloEnterPage: React.FC = () => {
                             includes optional questions
                           </span>
                         )}
-                        {exam.is_locked === 1 && (
+                        {exam.is_submitted === 1 ? (
                           <Chip tone="rose">
-                            <Lock className="w-3 h-3" /> Has locked questions
+                            <Lock className="w-3 h-3" /> Submitted to committee
                           </Chip>
+                        ) : (
+                          exam.is_locked === 1 && (
+                            <Chip tone="rose">
+                              <Lock className="w-3 h-3" /> Has locked questions
+                            </Chip>
+                          )
                         )}
                       </div>
-                      {editable && (
-                        <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1">
+                        {SINGLE_EXAM_COLUMNS.includes(category.tbl_sessioncourse_column) && (
                           <CustomButton
                             variant="ghost"
                             size="xs"
-                            leftIcon={<Plus className="w-3 h-3" />}
-                            onClick={() => openAddQuestion(exam)}>
-                            Question
+                            leftIcon={<FilePenLine className="w-3 h-3" />}
+                            onClick={() => navigate(`/make-question?sessioncourse_id=${sessionCourseId}`)}>
+                            {exam.is_submitted === 1 ? "View questions" : "Write questions"}
                           </CustomButton>
-                          <IconButton
-                            title={exam.is_locked ? "Locked questions — cannot edit exam" : "Edit exam"}
-                            disabled={exam.is_locked === 1}
-                            onClick={() => openEditAssessment(exam)}>
-                            <Pencil className="w-3.5 h-3.5" />
-                          </IconButton>
-                          <IconButton
-                            title={exam.is_locked ? "Locked questions — cannot delete exam" : "Delete exam"}
-                            danger
-                            disabled={exam.is_locked === 1}
-                            onClick={() => setConfirm({ kind: "assessment", assessment: exam })}>
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </IconButton>
-                        </div>
-                      )}
+                        )}
+                        {editable && (
+                          <div className="flex items-center gap-1">
+                            {exam.is_submitted !== 1 && (
+                              <CustomButton
+                                variant="ghost"
+                                size="xs"
+                                leftIcon={<Plus className="w-3 h-3" />}
+                                onClick={() => openAddQuestion(exam)}>
+                                Question
+                              </CustomButton>
+                            )}
+                            <IconButton
+                              title={exam.is_locked ? "Locked questions — cannot edit exam" : "Edit exam"}
+                              disabled={exam.is_locked === 1}
+                              onClick={() => openEditAssessment(exam)}>
+                              <Pencil className="w-3.5 h-3.5" />
+                            </IconButton>
+                            <IconButton
+                              title={exam.is_locked ? "Locked questions — cannot delete exam" : "Delete exam"}
+                              danger
+                              disabled={exam.is_locked === 1}
+                              onClick={() => setConfirm({ kind: "assessment", assessment: exam })}>
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </IconButton>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
                     {/* Questions */}

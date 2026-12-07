@@ -2,6 +2,7 @@ import { Navigate, createBrowserRouter } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import RouteError from "@/components/layout/RouteError";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { RouteGuard } from "@/components/auth/RouteGuard";
 import { routes } from "./routes";
 
 export const router = createBrowserRouter([
@@ -29,7 +30,12 @@ export const router = createBrowserRouter([
             .filter((r) => r.path !== "/login")
             .map((r) => ({
               path: r.path,
-              element: <r.component />,
+              // Pages the user's role may not open show a "no access" message.
+              element: (
+                <RouteGuard access={r.access}>
+                  <r.component />
+                </RouteGuard>
+              ),
             })),
           {
             path: "*",
